@@ -127,3 +127,15 @@ def test_loader_rejects_duplicate_headers_after_whitespace_trimming(tmp_path):
     frame.to_csv(path, index=False)
     with pytest.raises(ValueError, match="duplicate column names after trimming"):
         load_sales_data(path)
+
+
+def test_loader_rejects_exact_duplicate_raw_csv_headers(tmp_path):
+    frame = pd.read_csv(DATA)
+    header = frame.columns.tolist()
+    header[1] = header[0]
+    lines = [",".join(header)]
+    lines.extend(",".join(map(str, row)) for row in frame.itertuples(index=False, name=None))
+    path = tmp_path / "exact-duplicate-headers.csv"
+    path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_sales_data(path)
