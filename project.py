@@ -1,4 +1,5 @@
 from pathlib import Path
+import csv
 
 import argparse
 
@@ -15,6 +16,18 @@ def load_sales_data(data_path):
     data_path = Path(data_path)
     if not data_path.is_file():
         raise FileNotFoundError(f"Sales dataset not found: {data_path}")
+
+    with data_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        header = next(csv.reader(handle), [])
+    normalized_header = [str(column).strip() for column in header]
+    if not normalized_header or any(not name for name in normalized_header):
+        raise ValueError("Dataset contains blank column names.")
+    if len(normalized_header) != len(set(normalized_header)):
+        duplicates = sorted({
+            name for name in normalized_header
+            if normalized_header.count(name) > 1
+        })
+        raise ValueError(f"Dataset contains duplicate column names after trimming whitespace: {duplicates}")
 
     frame = pd.read_csv(data_path)
     frame.columns = [str(column).strip() for column in frame.columns]
