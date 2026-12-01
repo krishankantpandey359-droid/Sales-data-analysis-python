@@ -86,17 +86,25 @@ def clean_online_retail(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
     invoice_valid = frame["InvoiceNo"].notna() & frame["InvoiceNo"].ne("")
     cancellation = frame["InvoiceNo"].str.upper().str.startswith("C", na=False)
+    product_code_valid = frame["StockCode"].notna() & frame["StockCode"].ne("")
     positive_quantity = np.isfinite(frame["Quantity"]) & (frame["Quantity"] > 0)
     positive_price = np.isfinite(frame["UnitPrice"]) & (frame["UnitPrice"] > 0)
     valid_date = frame["InvoiceDate"].notna()
-    keep = invoice_valid & ~cancellation & positive_quantity & positive_price & valid_date
+    keep = (
+        invoice_valid & ~cancellation & product_code_valid
+        & positive_quantity & positive_price & valid_date
+    )
 
     cleaned = frame.loc[keep].copy()
     cleaned["Sales"] = cleaned["Quantity"] * cleaned["UnitPrice"]
     cleaned["Description"] = (
         cleaned["Description"].fillna("Unknown description").astype(str).str.strip()
+        .replace("", "Unknown description")
     )
-    cleaned["Country"] = cleaned["Country"].fillna("Unknown country").astype(str).str.strip()
+    cleaned["Country"] = (
+        cleaned["Country"].fillna("Unknown country").astype(str).str.strip()
+        .replace("", "Unknown country")
+    )
     cleaned["Month"] = cleaned["InvoiceDate"].dt.to_period("M").astype(str)
 
     if cleaned.empty:
@@ -110,6 +118,7 @@ def clean_online_retail(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "included_sales_lines": int(len(cleaned)),
         "excluded_rows": int(len(frame) - len(cleaned)),
         "cancellation_rows": int(cancellation.sum()),
+        "invalid_product_code_rows": int((~product_code_valid).sum()),
         "non_positive_quantity_rows": int((~positive_quantity).sum()),
         "non_positive_unit_price_rows": int((~positive_price).sum()),
         "invalid_date_rows": int((~valid_date).sum()),

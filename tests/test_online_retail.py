@@ -53,3 +53,30 @@ def test_summary_keeps_unknown_customer_sales_in_revenue():
 def test_cleaner_rejects_missing_schema():
     with pytest.raises(ValueError, match="missing columns"):
         clean_online_retail(pd.DataFrame({"InvoiceNo": ["1"]}))
+
+
+def test_cleaner_excludes_blank_product_codes_and_audits_them():
+    frame = sample_data()
+    invalid_product = frame.iloc[[0]].copy()
+    invalid_product.loc[:, "InvoiceNo"] = "10005"
+    invalid_product.loc[:, "StockCode"] = "   "
+    invalid_product.loc[:, "Description"] = "Missing product code"
+    combined = pd.concat([frame, invalid_product], ignore_index=True)
+
+    clean, audit = clean_online_retail(combined)
+
+    assert len(clean) == 2
+    assert audit["source_rows"] == 6
+    assert audit["included_sales_lines"] == 2
+    assert audit["invalid_product_code_rows"] == 1
+
+
+def test_cleaner_replaces_blank_description_and_country_labels():
+    frame = sample_data().iloc[:2].copy()
+    frame.loc[0, "Description"] = "   "
+    frame.loc[1, "Country"] = "   "
+
+    clean, _ = clean_online_retail(frame)
+
+    assert clean.loc[0, "Description"] == "Unknown description"
+    assert clean.loc[1, "Country"] == "Unknown country"
