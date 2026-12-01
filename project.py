@@ -17,6 +17,10 @@ def load_sales_data(data_path):
         raise FileNotFoundError(f"Sales dataset not found: {data_path}")
 
     frame = pd.read_csv(data_path)
+    frame.columns = [str(column).strip() for column in frame.columns]
+    if frame.columns.has_duplicates:
+        duplicates = frame.columns[frame.columns.duplicated()].unique().tolist()
+        raise ValueError(f"Dataset contains duplicate column names after trimming whitespace: {duplicates}")
     missing_columns = REQUIRED_COLUMNS.difference(frame.columns)
     if missing_columns:
         raise ValueError(
