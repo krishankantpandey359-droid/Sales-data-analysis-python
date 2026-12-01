@@ -118,3 +118,12 @@ def test_loader_rejects_empty_dataset(tmp_path):
 def test_loader_rejects_missing_file(tmp_path):
     with pytest.raises(FileNotFoundError, match="not found"):
         load_sales_data(tmp_path / "does-not-exist.csv")
+
+
+def test_loader_rejects_duplicate_headers_after_whitespace_trimming(tmp_path):
+    frame = pd.read_csv(DATA)
+    frame[" Product "] = frame["Product"]
+    path = tmp_path / "duplicate-headers.csv"
+    frame.to_csv(path, index=False)
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_sales_data(path)
