@@ -1,5 +1,10 @@
 # Sales Data Analysis using Python
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/workflows/tests.yml)
+
+
 This repository contains two clearly separated exercises: the original six-row sales-summary exercise and an extended analysis of the UCI Online Retail transaction dataset.
 
 ## Track 1: Original six-row exercise
@@ -93,8 +98,3 @@ Python, Pandas, NumPy, Matplotlib, openpyxl, pytest and GitHub Actions.
 ## Attribution
 
 Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33. Licensed under CC BY 4.0.
-
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45800495879](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/runs/45800495879). This confirms the configured automated checks, not every manual or deployment feature.
