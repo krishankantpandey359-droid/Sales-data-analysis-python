@@ -127,3 +127,25 @@ def test_loader_rejects_duplicate_headers_after_whitespace_trimming(tmp_path):
     frame.to_csv(path, index=False)
     with pytest.raises(ValueError, match="duplicate column names after trimming"):
         load_sales_data(path)
+
+
+def test_loader_rejects_exact_duplicate_raw_csv_headers(tmp_path):
+    path = tmp_path / "duplicate-headers.csv"
+    path.write_text(
+        "Date,Product,Product,Region,Sales,Profit\\n"
+        "2024-01-01,Laptop,Tablet,North,100,20\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate column names after trimming"):
+        load_sales_data(path)
+
+
+def test_loader_rejects_blank_raw_csv_headers(tmp_path):
+    path = tmp_path / "blank-header.csv"
+    path.write_text(
+        "Date,Product,,Region,Sales,Profit\\n"
+        "2024-01-01,Laptop,Tablet,North,100,20\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="blank column names"):
+        load_sales_data(path)
