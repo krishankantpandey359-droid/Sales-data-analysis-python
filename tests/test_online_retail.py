@@ -80,3 +80,15 @@ def test_cleaner_replaces_blank_description_and_country_labels():
 
     assert clean.loc[0, "Description"] == "Unknown description"
     assert clean.loc[1, "Country"] == "Unknown country"
+
+
+
+def test_invoice_dates_are_parsed_with_explicit_day_month_year_format():
+    frame = sample_data().iloc[[0]].copy()
+    frame.loc[frame.index[0], "InvoiceDate"] = "03/04/2011 09:15"
+
+    clean, _ = clean_online_retail(frame)
+
+    assert clean.loc[clean.index[0], "InvoiceDate"] == pd.Timestamp(
+        "2011-04-03 09:15:00"
+    )
