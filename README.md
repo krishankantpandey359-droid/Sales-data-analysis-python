@@ -97,4 +97,4 @@ Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https
 
 ## Latest GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46624791130](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/runs/46624791130). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47532576474](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/runs/47532576474). This confirms the configured automated checks for that commit, not every manual or deployment feature.
