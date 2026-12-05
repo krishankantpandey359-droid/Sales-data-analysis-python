@@ -16,9 +16,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: "pip"
@@ -33,7 +33,7 @@ jobs:
       - name: Download UCI dataset and run extended sales analysis
         run: python scripts/run_online_retail_analysis.py --output-dir outputs/online_retail
       - name: Upload reproducible UCI analysis outputs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: uci-online-retail-analysis
           path: outputs/online_retail/
