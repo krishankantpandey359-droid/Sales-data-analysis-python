@@ -80,8 +80,12 @@ def clean_online_retail(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     frame["StockCode"] = frame["StockCode"].astype("string").str.strip()
     frame["Quantity"] = pd.to_numeric(frame["Quantity"], errors="coerce")
     frame["UnitPrice"] = pd.to_numeric(frame["UnitPrice"], errors="coerce")
+    # UCI Online Retail stores dates as day/month/year with 24-hour time.
+    # An explicit format avoids locale-dependent inference and warnings.
     frame["InvoiceDate"] = pd.to_datetime(
-        frame["InvoiceDate"], errors="coerce", dayfirst=True
+        frame["InvoiceDate"],
+        format="%d/%m/%Y %H:%M",
+        errors="coerce",
     )
 
     invoice_valid = frame["InvoiceNo"].notna() & frame["InvoiceNo"].ne("")
