@@ -95,6 +95,6 @@ Python, Pandas, NumPy, Matplotlib, openpyxl, pytest and GitHub Actions.
 Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33. Licensed under CC BY 4.0.
 
 
-## Latest GitHub Actions validation
+## GitHub Actions status
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47532576474](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/runs/47532576474). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+For the current workflow status and complete run history, see the [GitHub Actions page](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions). The CI badge near the top of this README links to the project's configured workflow.
