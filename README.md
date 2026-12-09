@@ -6,7 +6,7 @@ This repository contains two clearly separated exercises: the original six-row s
 
 The root-level `sales_data.csv` remains the small teaching example used by `project.py`. It contains six records and five fields: Date, Product, Region, Sales and Profit.
 
-Verified sample totals: Sales 205,000 and Profit 33,000. These are totals for the six included rows only. The sample has no external dataset provenance and is not statistically representative.
+Verified sample totals: Sales 205,000 and Profit 33,000. These are totals for the six included rows only. The sample has no external dataset provenance and is not statistically representative. Its exact committed bytes are fingerprinted in `sample_data_metadata.json`; the creator, retrieval date, external source and licence remain unknown.
 
 Run it with:
 
