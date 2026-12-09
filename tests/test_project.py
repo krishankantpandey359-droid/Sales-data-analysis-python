@@ -1,5 +1,7 @@
 from pathlib import Path
 import os
+import hashlib
+import json
 import subprocess
 import sys
 
@@ -149,3 +151,17 @@ def test_loader_rejects_blank_raw_csv_headers(tmp_path):
     )
     with pytest.raises(ValueError, match="blank column names"):
         load_sales_data(path)
+
+
+def test_six_row_sample_metadata_fingerprints_exact_csv_bytes():
+    metadata = json.loads(
+        (ROOT / "sample_data_metadata.json").read_text(encoding="utf-8")
+    )
+    payload = DATA.read_bytes()
+    assert metadata["file_size_bytes"] == len(payload)
+    assert metadata["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert metadata["git_blob_sha"]
+    assert metadata["rows"] == len(pd.read_csv(DATA))
+    assert metadata["source_provider"] is None
+    assert metadata["licence_status"] == "unknown"
+    assert metadata["redistribution_permission"] == "unknown"
