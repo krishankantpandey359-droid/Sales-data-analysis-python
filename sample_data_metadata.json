@@ -1,0 +1,29 @@
+{
+  "dataset_name": "Six-row illustrative sales teaching sample",
+  "file": "sales_data.csv",
+  "rows": 6,
+  "columns": [
+    "Date",
+    "Product",
+    "Region",
+    "Sales",
+    "Profit"
+  ],
+  "file_size_bytes": 242,
+  "sha256": "eb3309ff5d1065009fb64f3dcec8e6f3399ae9ca37d63c49063c2826c5e51cf9",
+  "git_blob_sha": "3173eea50e5285d51b149e808eef827566b243d5",
+  "source_provider": null,
+  "source_url": null,
+  "original_publisher": null,
+  "retrieval_date": null,
+  "source_version": null,
+  "licence_status": "unknown",
+  "redistribution_permission": "unknown",
+  "provenance_status": "illustrative teaching sample; original external source not documented",
+  "verified_totals_scope": "The six committed rows only",
+  "verified_totals": {
+    "sales": 205000,
+    "profit": 33000
+  },
+  "interpretation": "The checksum fingerprints the current committed file. It does not establish who created the sample, an external source, data representativeness or reuse rights."
+}
