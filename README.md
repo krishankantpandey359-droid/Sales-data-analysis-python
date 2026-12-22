@@ -102,3 +102,7 @@ For the current workflow status and complete run history, see the [GitHub Action
 ## GitHub Actions validation
 
 Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Sales-data-analysis-python/actions/workflows/tests.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
+
+## Internship dataset context
+
+The working dataset used for this project was provided to me by the internship company as part of the assigned work. This describes how I received the data; it does not claim that I originally created or published the dataset. Where this README identifies an upstream public dataset, repository, creator, or licence, that attribution remains applicable. Where an original publisher or licence is not identified, it remains unverified and should not be inferred from the company handoff.
